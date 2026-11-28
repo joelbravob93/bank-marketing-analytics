@@ -1,14 +1,26 @@
 # Bank Marketing & Customer Analytics
 
-## Descripción del proyecto
+<p align="center">
+  <strong>Análisis de clientes · Campañas bancarias · Machine Learning</strong>
+</p>
 
-Proyecto de análisis de datos y Machine Learning desarrollado a partir del conjunto de datos **Bank Marketing**, cuyo objetivo es analizar el comportamiento de los clientes frente a campañas de marketing telefónico y desarrollar un modelo predictivo que estime la probabilidad de suscripción a un depósito a plazo.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Pandas-Data%20Analysis-150458?logo=pandas&logoColor=white" alt="Pandas">
+  <img src="https://img.shields.io/badge/SQLite-Database-003B57?logo=sqlite&logoColor=white" alt="SQLite">
+  <img src="https://img.shields.io/badge/Scikit--learn-Machine%20Learning-F7931E?logo=scikitlearn&logoColor=white" alt="Scikit-learn">
+  <img src="https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white" alt="Jupyter">
+</p>
 
-El proyecto integra distintas etapas del ciclo de análisis de datos: extracción y transformación de información (ETL), análisis exploratorio (EDA), consultas mediante SQL, visualización e interpretación de resultados y desarrollo de un modelo de clasificación.
+Proyecto de análisis de datos y Machine Learning desarrollado a partir del conjunto de datos **Bank Marketing**. Su objetivo es analizar el comportamiento de los clientes frente a campañas de marketing telefónico y desarrollar un modelo predictivo que estime la probabilidad de suscripción a un depósito a plazo.
+
+El proyecto integra distintas etapas del ciclo de análisis de datos: extracción, transformación y carga (ETL), análisis exploratorio (EDA), consultas mediante SQL, visualización e interpretación de resultados y desarrollo de un modelo de clasificación.
 
 La finalidad es transformar los datos en información útil para comprender el comportamiento de los clientes y apoyar la toma de decisiones en futuras campañas de marketing.
 
-## Objetivos
+---
+
+## 🎯 Objetivos
 
 - Explorar y comprender las características de los clientes y las campañas de marketing.
 - Identificar patrones y diferencias en las tasas de aceptación del depósito a plazo.
@@ -17,7 +29,7 @@ La finalidad es transformar los datos en información útil para comprender el c
 - Evaluar el desempeño del modelo mediante métricas de clasificación.
 - Generar información que pueda apoyar la segmentación de clientes y la planificación de campañas.
 
-## Dataset
+## 📊 Dataset
 
 Se utilizó el conjunto de datos **Bank Marketing**, compuesto por:
 
@@ -27,30 +39,49 @@ Se utilizó el conjunto de datos **Bank Marketing**, compuesto por:
 
 La variable objetivo es `y`, que indica si el cliente aceptó la suscripción al depósito a plazo:
 
-| Categoría        | Registros | Porcentaje |
+| Resultado        | Registros | Porcentaje |
 | ---------------- | --------: | ---------: |
 | No aceptó (`no`) |    39.922 |    88,30 % |
 | Aceptó (`yes`)   |     5.289 |    11,70 % |
 
-Esta distribución evidencia un desequilibrio entre las clases, aspecto considerado durante el desarrollo y evaluación del modelo.
+La distribución evidencia un desequilibrio entre las clases, aspecto considerado durante el desarrollo y evaluación del modelo.
 
-## Tecnologías y herramientas
+## 🛠️ Tecnologías y herramientas
 
-- **Python:** desarrollo y procesamiento de datos.
-- **Pandas y NumPy:** manipulación y análisis de información.
-- **Matplotlib y Seaborn:** visualización de datos.
-- **SQLite:** almacenamiento y consultas de datos.
-- **Scikit-learn:** preparación de datos, construcción y evaluación del modelo.
-- **Joblib:** exportación y carga del modelo entrenado.
-- **Jupyter Notebook:** desarrollo y documentación de las etapas del proyecto.
+| Tecnología               | Uso en el proyecto                                         |
+| ------------------------ | ---------------------------------------------------------- |
+| **Python**               | Desarrollo y procesamiento de datos                        |
+| **Pandas y NumPy**       | Manipulación y análisis de información                     |
+| **Matplotlib y Seaborn** | Visualización de datos                                     |
+| **SQLite**               | Almacenamiento y consultas de datos                        |
+| **Scikit-learn**         | Preparación de datos, construcción y evaluación del modelo |
+| **Joblib**               | Exportación y carga del modelo entrenado                   |
+| **Jupyter Notebook**     | Desarrollo y documentación de las etapas                   |
 
-## Desarrollo del proyecto
+## 🔄 Flujo de trabajo
+
+El proyecto sigue un flujo que conecta la preparación de datos con el análisis y la generación de predicciones:
+
+```mermaid
+flowchart TD
+    A[Dataset Bank Marketing] --> B[ETL: revisión y transformación]
+    B --> C[Almacenamiento en SQLite y CSV]
+    C --> D[Análisis exploratorio EDA]
+    D --> E[Selección y preparación de variables]
+    E --> F[Modelo Random Forest]
+    F --> G[Evaluación del modelo]
+    G --> H[Exportación con Joblib]
+    H --> I[Módulo predict.py]
+    I --> J[Predicciones para nuevos registros]
+```
+
+## 🔍 Desarrollo del proyecto
 
 ### 1. ETL – Extracción, transformación y carga
 
 Se realizó el proceso de preparación de los datos, considerando la revisión de registros, estructura de variables y adecuación de la información para su posterior análisis.
 
-Los datos procesados fueron almacenados en una base de datos SQLite, facilitando su consulta y reutilización durante las siguientes etapas.
+Los datos procesados fueron almacenados en una base de datos SQLite, facilitando su consulta y reutilización durante las siguientes etapas. También se conservó una versión en formato CSV.
 
 ### 2. Análisis exploratorio de datos (EDA)
 
@@ -58,13 +89,13 @@ Se desarrolló un análisis exploratorio para comprender la distribución de las
 
 Se utilizaron estadísticas descriptivas, tablas de frecuencia, comparaciones porcentuales y visualizaciones para examinar el comportamiento de los registros.
 
-#### Principales hallazgos y oportunidades de negocio
+#### Principales hallazgos y oportunidades de análisis
 
 **1. Distribución de la variable objetivo**
 
 El 88,30 % de los registros corresponde a clientes que no aceptaron la propuesta, mientras que el 11,70 % sí aceptó el depósito a plazo.
 
-Este desequilibrio representa un aspecto relevante para el modelamiento, ya que la evaluación debe considerar la capacidad de identificar correctamente a los clientes que aceptan la propuesta y no solamente la exactitud general del modelo.
+Este desequilibrio es relevante para el modelamiento, ya que la evaluación debe considerar la capacidad de identificar correctamente a los clientes que aceptan la propuesta y no solamente la exactitud general del modelo.
 
 **2. Características financieras de los clientes**
 
@@ -81,9 +112,11 @@ Estos resultados permiten identificar diferencias de comportamiento entre los gr
 
 Las ocupaciones con mayor tasa de aceptación fueron:
 
-- `student`: **28,68 %**.
-- `retired`: **22,79 %**.
-- `unemployed`: **15,50 %**.
+| Ocupación    | Tasa de aceptación |
+| ------------ | -----------------: |
+| `student`    |            28,68 % |
+| `retired`    |            22,79 % |
+| `unemployed` |            15,50 % |
 
 En contraste, la categoría `blue-collar`, que concentra la mayor cantidad de registros, presenta una tasa de aceptación del **7,27 %**.
 
@@ -91,7 +124,7 @@ Esto evidencia que los segmentos con mayor volumen de clientes no necesariamente
 
 **4. Medio y temporalidad del contacto**
 
-El contacto mediante celular presenta una tasa de aceptación del **14,92 %**, mientras que el teléfono convencional alcanza un **13,42 %**.
+El contacto mediante celular presenta una tasa de aceptación del **14,92 %**, mientras que el teléfono convencional alcanza el **13,42 %**.
 
 También se identificaron diferencias según el mes de contacto. Mayo concentra la mayor cantidad de registros, pero presenta una aceptación del **6,72 %**. En cambio, marzo alcanza un **51,99 %**, aunque cuenta con una cantidad considerablemente menor de observaciones.
 
@@ -99,7 +132,7 @@ Este resultado demuestra la importancia de analizar tanto el volumen de registro
 
 **5. Cantidad de contactos durante la campaña**
 
-Los registros con un contacto durante la campaña presentan una tasa de aceptación del **14,60 %**, mientras que aquellos con cuatro contactos alcanzan un **9,00 %**.
+Los registros con un contacto durante la campaña presentan una tasa de aceptación del **14,60 %**, mientras que aquellos con cuatro contactos alcanzan el **9,00 %**.
 
 Se observa una tendencia general a la disminución de la aceptación conforme aumenta la cantidad de contactos. Esto sugiere que una mayor frecuencia de contacto no necesariamente se traduce en mejores resultados.
 
@@ -125,9 +158,12 @@ Desde una perspectiva de Analytics/BI, estos hallazgos pueden orientar el análi
 
 ### 3. Preparación de datos y modelamiento
 
-Para el modelo predictivo se utilizaron 11 variables explicativas:
+Para el modelo predictivo se utilizaron **11 variables explicativas**:
 
-`age`, `job`, `marital`, `education`, `default`, `balance`, `housing`, `loan`, `pdays`, `previous` y `poutcome`.
+```text
+age, job, marital, education, default, balance,
+housing, loan, pdays, previous, poutcome
+```
 
 Se excluyeron las variables `contact`, `day`, `month`, `duration`, `campaign` y `y` del conjunto de predictores, considerando el enfoque definido para la predicción y evitando utilizar información que no estaría disponible en el escenario planteado.
 
@@ -142,14 +178,14 @@ Se construyó un pipeline de procesamiento y clasificación utilizando Scikit-le
 
 Se implementó un modelo **Random Forest Classifier**, configurado con los siguientes parámetros:
 
-| Parámetro          |    Valor |
-| ------------------ | -------: |
-| `n_estimators`     |      300 |
-| `max_depth`        |       10 |
-| `min_samples_leaf` |        5 |
-| `class_weight`     | balanced |
-| `random_state`     |       42 |
-| `n_jobs`           |       -1 |
+| Parámetro          |      Valor |
+| ------------------ | ---------: |
+| `n_estimators`     |        300 |
+| `max_depth`        |         10 |
+| `min_samples_leaf` |          5 |
+| `class_weight`     | `balanced` |
+| `random_state`     |         42 |
+| `n_jobs`           |         -1 |
 
 Se utilizó una estrategia de división de datos en entrenamiento, validación y prueba, manteniendo la proporción de las clases mediante estratificación.
 
@@ -167,9 +203,15 @@ El desempeño se evaluó mediante métricas de clasificación, considerando espe
 | F1-score  |    0,3740 |
 | ROC-AUC   |    0,7381 |
 
-El modelo identifica aproximadamente el 54,35 % de los registros que efectivamente aceptaron la propuesta (Recall). Sin embargo, la precisión de 28,51 % indica que todavía existe una proporción importante de falsos positivos.
+#### Lectura de los resultados
 
-Por ello, los resultados deben interpretarse considerando el desequilibrio de clases y el objetivo de negocio, especialmente el equilibrio entre identificar potenciales clientes y evitar contactos innecesarios.
+- **Accuracy (78,71 %):** proporción total de predicciones correctas.
+- **Precision (28,51 %):** proporción de predicciones positivas que efectivamente correspondieron a clientes que aceptaron.
+- **Recall (54,35 %):** el modelo identificó aproximadamente el 54,35 % de los registros que efectivamente aceptaron la propuesta.
+- **F1-score (37,40 %):** combina Precision y Recall en una sola medida.
+- **ROC-AUC (0,7381):** refleja la capacidad del modelo para distinguir entre ambas clases a través de distintos umbrales.
+
+La precisión de 28,51 % indica que todavía existe una proporción importante de falsos positivos. Por ello, los resultados deben interpretarse considerando el desequilibrio de clases y el objetivo de negocio, especialmente el equilibrio entre identificar potenciales clientes y evitar contactos innecesarios.
 
 ### 6. Exportación y reutilización del modelo
 
@@ -185,7 +227,7 @@ Además, se desarrolló el módulo `predict.py`, que permite:
 
 Se realizaron pruebas para verificar el funcionamiento del módulo, incluyendo la detección de columnas faltantes, columnas adicionales y cambios en el orden de las variables.
 
-## Estructura del proyecto
+## 📁 Estructura del proyecto
 
 ```text
 bank-marketing-analytics/
@@ -210,20 +252,16 @@ bank-marketing-analytics/
 └── README.md
 ```
 
-**Nota:** Los datos procesados se encuentran disponibles en formato CSV y SQLite. La base de datos `bank_marketing.db` es la utilizada por el flujo actual de verificación y pruebas del proyecto. El archivo `bank_marketing_clean.csv` también se conserva dentro de la carpeta de datos procesados.
+**Datos procesados:** los datos se encuentran disponibles en formato CSV y SQLite. La base de datos `bank_marketing.db` es la utilizada por el flujo actual de verificación y pruebas del proyecto. El archivo `bank_marketing_clean.csv` también se conserva dentro de la carpeta de datos procesados.
 
-## Instalación y ejecución
+## 🚀 Instalación y ejecución
 
 ### 1. Clonar el repositorio
 
-Una vez publicado el proyecto en GitHub, utiliza la dirección HTTPS del repositorio:
-
 ```bash
-git clone https://github.com/USUARIO/bank-marketing-analytics.git
+git clone https://github.com/joelbravob93/bank-marketing-analytics.git
 cd bank-marketing-analytics
 ```
-
-_Reemplaza `USUARIO` por tu nombre de usuario de GitHub cuando tengas creado el repositorio._
 
 ### 2. Instalar las dependencias
 
@@ -241,7 +279,7 @@ py test_predict.py
 
 El módulo `predict.py` permite generar predicciones a partir de un DataFrame de Pandas que contenga las 11 variables esperadas por el modelo.
 
-Ejemplo:
+**Ejemplo:**
 
 ```python
 import pandas as pd
@@ -267,7 +305,7 @@ resultado = predecir_clientes(datos)
 print(resultado)
 ```
 
-## Conclusiones
+## 💡 Conclusiones
 
 El desarrollo de este proyecto permitió integrar herramientas de análisis de datos, SQL, visualización y Machine Learning para estudiar el comportamiento de los clientes frente a campañas de marketing telefónico.
 
@@ -277,7 +315,7 @@ Por otra parte, la implementación del modelo Random Forest permitió estimar la
 
 En conjunto, el proyecto demuestra un flujo de trabajo que combina **Data Analytics, Business Intelligence y Machine Learning**, desde la preparación y exploración de los datos hasta la generación de predicciones reutilizables.
 
-## Consideraciones
+## ⚠️ Consideraciones y limitaciones
 
 - Las tasas y patrones descritos corresponden al conjunto de datos analizado y no representan relaciones causales.
 - Los resultados del modelo corresponden a la evaluación realizada con los datos disponibles y no garantizan el mismo desempeño en nuevos escenarios.
